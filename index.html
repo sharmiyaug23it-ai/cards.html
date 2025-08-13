@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Profile Cards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #7f5af0, #2cb67d);
+      min-height: 100vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    header button {
+      background: #ff8906;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    header button:hover {
+      background: #f25f4c;
+      transform: scale(1.05);
+    }
+    main {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      width: 90%;
+      max-width: 1000px;
+    }
+    .profile-card {
+      background: white;
+      color: #333;
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.5s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+    .profile-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .profile-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 0.8rem;
+      border: 3px solid #ff8906;
+      object-fit: cover;
+    }
+    .profile-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+    .profile-card p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .remove-btn {
+      background: #ef4565;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      transition: background 0.3s;
+    }
+    .remove-btn:hover {
+      background: #d63447;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>👥 Team Profiles</h1>
+    <button id="addProfileBtn">+ Add Profile</button>
+  </header>
+
+  <main id="profileContainer"></main>
+
+  <script>
+    // Predefined image set (cute illustrations)
+    const imageList = [
+      "https://cdn-icons-png.flaticon.com/512/1999/1999625.png",
+      "https://cdn-icons-png.flaticon.com/512/1999/1999627.png",
+      "https://cdn-icons-png.flaticon.com/512/1999/1999629.png",
+      "https://cdn-icons-png.flaticon.com/512/1999/1999616.png",
+      "https://cdn-icons-png.flaticon.com/512/1999/1999630.png",
+      "https://cdn-icons-png.flaticon.com/512/1999/1999620.png"
+    ];
+
+    function getRandomImage() {
+      return imageList[Math.floor(Math.random() * imageList.length)];
+    }
+
+    function createProfileCard(name, role, container) {
+      const card = document.createElement("div");
+      card.classList.add("profile-card");
+
+      const avatar = document.createElement("img");
+      avatar.src = getRandomImage();
+
+      const nameEl = document.createElement("h2");
+      nameEl.textContent = name;
+      const roleEl = document.createElement("p");
+      roleEl.textContent = role;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.classList.add("remove-btn");
+      removeBtn.addEventListener("click", () => card.remove());
+
+      card.appendChild(removeBtn);
+      card.appendChild(avatar);
+      card.appendChild(nameEl);
+      card.appendChild(roleEl);
+
+      container.appendChild(card);
+    }
+
+    const addProfileBtn = document.getElementById("addProfileBtn");
+    const profileContainer = document.getElementById("profileContainer");
+
+    addProfileBtn.addEventListener("click", () => {
+      const name = prompt("Enter Name:");
+      if (!name) return;
+
+      const role = prompt("Enter Role:");
+      if (!role) return;
+
+      createProfileCard(name, role, profileContainer);
+    });
+  </script>
+</body>
+</html>
+
+
